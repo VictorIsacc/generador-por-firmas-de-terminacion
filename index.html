@@ -195,21 +195,36 @@
       box-shadow: 0 7px 16px rgba(69,200,255,.16);
     }
 
-    .position-actions {
-      margin-top: 8px;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 5px;
-    }
-
-    .mini-btn {
+    .position-toggle {
+      width: 100%;
+      min-height: 30px;
+      margin-bottom: 7px;
       border: 1px solid #344c6d;
       background: #122239;
       color: #bad0e8;
-      border-radius: 8px;
-      padding: 6px 4px;
-      font-size: .72rem;
+      border-radius: 9px;
+      font-size: 1rem;
+      font-weight: 800;
+      line-height: 1;
       cursor: pointer;
+      transition: .16s ease;
+    }
+
+    .position-toggle:hover {
+      transform: translateY(-1px);
+      border-color: #5d789e;
+    }
+
+    .position-toggle.active {
+      color: #04131c;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      border-color: transparent;
+    }
+
+    .position-toggle.partial {
+      color: #ffe8a8;
+      border-color: rgba(255,211,105,.65);
+      background: rgba(255,211,105,.10);
     }
 
     .toolbar {
@@ -404,114 +419,102 @@
     }
 
     @media (max-width: 620px) {
-      .app { width: min(100% - 18px, 1500px); margin-top: 12px; }
+      .app {
+        width: min(100% - 10px, 1500px);
+        margin-top: 8px;
+      }
+
       .hero { display: block; }
-      .hero-main { align-items: flex-start; gap: 12px; }
-      .app-logo { width: 88px; height: 88px; border-radius: 22%; }
-      .badge { display: inline-block; margin-top: 12px; }
-      .card-body { padding: 13px; }
+      .hero-main { align-items: flex-start; gap: 10px; }
+      .app-logo { width: 82px; height: 82px; border-radius: 22%; }
+      .badge { display: inline-block; margin-top: 10px; }
+      .card-body { padding: 8px 5px; }
       .controls-grid, .metrics { grid-template-columns: 1fr; }
 
-      /* Selector adaptado a teléfonos: una fila compacta por posición. */
+      /* Las seis posiciones permanecen siempre en una sola línea. */
       .positions-wrap {
-        overflow-x: visible;
+        overflow-x: hidden;
         padding-bottom: 0;
       }
 
       .positions {
         min-width: 0;
-        grid-template-columns: 1fr;
-        gap: 8px;
+        width: 100%;
+        grid-template-columns: repeat(6, minmax(0, 1fr));
+        gap: 4px;
       }
 
       .position {
-        display: grid;
-        grid-template-columns: 46px minmax(0, 1fr);
-        grid-template-areas:
-          "title digits"
-          "actions actions";
-        align-items: center;
-        gap: 7px 8px;
-        padding: 8px;
-        border-radius: 12px;
+        min-width: 0;
+        padding: 4px 3px 5px;
+        border-radius: 10px;
+      }
+
+      .position-toggle {
+        min-height: 25px;
+        margin-bottom: 4px;
+        border-radius: 7px;
+        font-size: .84rem;
       }
 
       .position-title {
-        grid-area: title;
-        margin: 0;
-        padding: 0 7px 0 0;
-        border-bottom: 0;
-        border-right: 1px solid rgba(41,64,95,.7);
+        padding-bottom: 4px;
+        margin-bottom: 4px;
       }
 
-      .position-title strong { font-size: .96rem; }
+      .position-title strong { font-size: .82rem; }
       .position-title span { display: none; }
 
       .digit-list {
-        grid-area: digits;
-        grid-template-columns: repeat(10, minmax(0, 1fr));
+        grid-template-columns: 1fr;
         gap: 3px;
-        min-width: 0;
       }
 
       .digit-btn {
         min-width: 0;
-        min-height: 31px;
+        min-height: 27px;
         padding: 0;
-        border-radius: 7px;
-        font-size: .82rem;
-      }
-
-      .position-actions {
-        grid-area: actions;
-        margin-top: 0;
-        grid-template-columns: 1fr 1fr;
-        gap: 6px;
-      }
-
-      .mini-btn {
-        padding: 5px 4px;
-        font-size: .7rem;
+        border-radius: 6px;
+        font-size: .76rem;
       }
     }
 
     @media (max-width: 430px) {
       .hero-main { display: block; }
-      .app-logo { width: 104px; height: 104px; margin-bottom: 12px; }
-      .app { width: min(100% - 12px, 1500px); }
-      .card-body { padding: 9px; }
+      .app-logo { width: 96px; height: 96px; margin-bottom: 10px; }
+      .app { width: min(100% - 6px, 1500px); }
+      .card-body { padding: 7px 3px; }
 
-      .position {
-        grid-template-columns: 39px minmax(0, 1fr);
-        gap: 6px;
-        padding: 7px 6px;
+      .positions { gap: 3px; }
+      .position { padding: 3px 2px 4px; border-radius: 8px; }
+      .position-toggle {
+        min-height: 24px;
+        margin-bottom: 3px;
+        font-size: .78rem;
       }
-
-      .position-title { padding-right: 5px; }
-      .position-title strong { font-size: .88rem; }
-
+      .position-title { padding-bottom: 3px; margin-bottom: 3px; }
+      .position-title strong { font-size: .76rem; }
       .digit-list { gap: 2px; }
       .digit-btn {
-        min-height: 29px;
-        font-size: .76rem;
-        border-radius: 6px;
+        min-height: 26px;
+        font-size: .72rem;
+        border-radius: 5px;
       }
     }
 
     @media (max-width: 350px) {
-      .position {
-        grid-template-columns: 34px minmax(0, 1fr);
-        padding-inline: 5px;
+      .card-body { padding-inline: 2px; }
+      .positions { gap: 2px; }
+      .position { padding-inline: 1px; }
+      .position-toggle {
+        min-height: 23px;
+        font-size: .72rem;
       }
-      .digit-list {
-        grid-template-columns: repeat(5, minmax(0, 1fr));
-        gap: 3px;
-      }
+      .position-title strong { font-size: .7rem; }
       .digit-btn {
-        min-height: 30px;
-        font-size: .78rem;
+        min-height: 25px;
+        font-size: .68rem;
       }
-      .mini-btn { font-size: .66rem; }
     }
   </style>
 </head>
@@ -667,6 +670,20 @@
           const panel = document.createElement('section');
           panel.className = 'position';
 
+          const toggleBtn = document.createElement('button');
+          toggleBtn.type = 'button';
+          toggleBtn.className = 'position-toggle active';
+          toggleBtn.dataset.position = String(p);
+          toggleBtn.textContent = '☑';
+          toggleBtn.setAttribute('aria-pressed', 'true');
+          toggleBtn.setAttribute('aria-label', `Deseleccionar todas las terminaciones de P${p + 1}`);
+          toggleBtn.title = `Deseleccionar todas las terminaciones de P${p + 1}`;
+          toggleBtn.addEventListener('click', () => {
+            const allSelected = selected[p].every(Boolean);
+            setPosition(p, !allSelected);
+          });
+          panel.appendChild(toggleBtn);
+
           const title = document.createElement('div');
           title.className = 'position-title';
           title.innerHTML = `<strong>P${p + 1}</strong><span>Posición ${p + 1}</span>`;
@@ -686,6 +703,7 @@
             button.addEventListener('click', () => {
               selected[p][digit] = !selected[p][digit];
               refreshDigitButton(button, selected[p][digit]);
+              refreshPositionToggle(p);
               updateSignature();
               markSelectionChanged();
             });
@@ -693,24 +711,6 @@
           }
 
           panel.appendChild(list);
-
-          const actions = document.createElement('div');
-          actions.className = 'position-actions';
-
-          const onBtn = document.createElement('button');
-          onBtn.type = 'button';
-          onBtn.className = 'mini-btn';
-          onBtn.textContent = 'Todas';
-          onBtn.addEventListener('click', () => setPosition(p, true));
-
-          const offBtn = document.createElement('button');
-          offBtn.type = 'button';
-          offBtn.className = 'mini-btn';
-          offBtn.textContent = 'Ninguna';
-          offBtn.addEventListener('click', () => setPosition(p, false));
-
-          actions.append(onBtn, offBtn);
-          panel.appendChild(actions);
           fragment.appendChild(panel);
         }
 
@@ -722,12 +722,35 @@
         button.setAttribute('aria-pressed', String(isActive));
       }
 
+      function refreshPositionToggle(position) {
+        const button = positionsEl.querySelector(`.position-toggle[data-position="${position}"]`);
+        if (!button) return;
+
+        const row = selected[position];
+        const allSelected = row.every(Boolean);
+        const noneSelected = row.every(value => !value);
+        const label = allSelected
+          ? `Deseleccionar todas las terminaciones de P${position + 1}`
+          : `Seleccionar todas las terminaciones de P${position + 1}`;
+
+        button.textContent = allSelected ? '☑' : (noneSelected ? '☐' : '◩');
+        button.classList.toggle('active', allSelected);
+        button.classList.toggle('partial', !allSelected && !noneSelected);
+        button.setAttribute('aria-pressed', String(allSelected));
+        button.setAttribute('aria-label', label);
+        button.title = label;
+      }
+
       function refreshAllButtons() {
         positionsEl.querySelectorAll('.digit-btn').forEach(button => {
           const p = Number(button.dataset.position);
           const d = Number(button.dataset.digit);
           refreshDigitButton(button, selected[p][d]);
         });
+
+        for (let p = 0; p < POSITIONS; p++) {
+          refreshPositionToggle(p);
+        }
       }
 
       function setPosition(position, value) {
